@@ -1,0 +1,120 @@
+/* Layout Fixes - Corrections de positionnement et cadrage */
+
+/* Corrections générales pour éliminer les espaces indésirables */
+html, body {
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden;
+}
+
+/* Corrections pour la section hero dans index.html */
+.hero-section, 
+section[class*="hero"],
+.hero {
+    background-position: center top !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    min-height: 100vh;
+}
+
+/* Corrections pour les vidéos hero */
+video[class*="hero"],
+.hero-video,
+video {
+    object-position: center top !important;
+    object-fit: cover !important;
+}
+
+/* Éliminer l'espace en bas des sections */
+section {
+    margin-bottom: 0 !important;
+    padding-bottom: 2rem;
+}
+
+/* Corrections spécifiques pour le header */
+header {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Corrections pour la photo de profil dans lien_reseaux_shimzo.html */
+.profile-icon {
+    width: 85px !important;
+    height: 85px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    object-position: center 25% !important;
+    margin-bottom: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    transform: scale(1.15) !important;
+}
+
+/* Corrections pour les conteneurs principaux */
+.container,
+.main-container {
+    padding: 0;
+    margin: 0;
+}
+
+/* Corrections pour les sections avec espacement */
+.section-spacing {
+    margin: 0 !important;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* Corrections pour les backgrounds vidéo */
+.bg-video,
+video[class*="bg"] {
+    top: 0 !important;
+    object-position: center top !important;
+    object-fit: cover !important;
+}
+
+/* Corrections pour les sections principales */
+.main-section,
+section:not(.hero):not([class*="hero"]) {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* Media queries pour mobile */
+@media (max-width: 768px) {
+    .hero-section,
+    section[class*="hero"],
+    .hero {
+        min-height: 100vh;
+        padding-top: 0;
+    }
+    
+    .profile-icon {
+        width: 80px !important;
+        height: 80px !important;
+        transform: scale(1.1) !important;
+        object-position: center 30% !important;
+    }
+    
+    section {
+        padding-bottom: 1.5rem;
+    }
+}
+
+/* Corrections spécifiques pour éliminer les gaps */
+.no-gap {
+    gap: 0 !important;
+    margin: 0 !important;
+}
+
+/* Force l'alignement vertical correct */
+.vertical-fix {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}

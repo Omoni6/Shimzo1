@@ -1,0 +1,67 @@
+/* Corrections pour le popup de newsletter et le logo du header */
+
+/* Popup de newsletter - repositionner plus haut */
+#email-popup {
+    align-items: flex-start !important;
+    padding-top: 5rem !important;
+    top: 10% !important;
+}
+
+#email-popup .fixed {
+    top: 10% !important;
+    transform: translateY(0) !important;
+}
+
+/* Alternative pour le popup */
+.popup-container {
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding-top: 80px !important;
+}
+
+/* Logo du header - décaler vers la gauche */
+header .logo,
+header h1,
+.header-logo {
+    margin-left: 2rem !important;
+    padding-left: 1rem !important;
+}
+
+/* Ajustement du container du header */
+header .flex {
+    justify-content: flex-start !important;
+    gap: 2rem !important;
+}
+
+/* Corrections spécifiques pour le header */
+.header-container {
+    padding-left: 3rem !important;
+}
+
+/* Media queries pour mobile */
+@media (max-width: 768px) {
+    #email-popup {
+        padding-top: 3rem !important;
+        top: 5% !important;
+    }
+    
+    header .logo,
+    header h1 {
+        margin-left: 1rem !important;
+        padding-left: 0.5rem !important;
+    }
+    
+    .header-container {
+        padding-left: 1.5rem !important;
+    }
+}
+
+/* Corrections pour les classes Tailwind */
+.items-center {
+    align-items: flex-start !important;
+}
+
+.justify-between {
+    justify-content: flex-start !important;
+    gap: 2rem !important;
+}

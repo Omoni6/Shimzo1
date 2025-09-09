@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liens Réseaux</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(255, 255, 255, 0.1) 10px,
+                    rgba(255, 255, 255, 0.1) 20px
+                ),
+                linear-gradient(135deg, #2a1a2e 0%, #3e1638 50%, #601050 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .linktree-container {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 9/16;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .cover-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+
+
+
+        .links-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .link-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+            border-color: #ff69b4;
+        }
+
+        .link-button i {
+            font-size: 20px;
+            margin-right: 12px;
+            width: 25px;
+            text-align: center;
+        }
+
+        .spotify { color: #1DB954; }
+        .apple-music { color: #FA243C; }
+        .deezer { color: #FF6600; }
+        .youtube { color: #FF0000; }
+        .instagram { color: #E4405F; }
+        .tiktok { color: #000000; }
+        .snapchat { color: #FFFC00; }
+
+        .platform-section {
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: #000000;
+            text-align: center;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            .linktree-container {
+                max-width: 350px;
+                padding: 25px 20px;
+            }
+            
+            .cover-image {
+                width: 120px;
+                height: 120px;
+            }
+            
+
+        }
+    </style>
+</head>
+<body>
+    <div class="linktree-container">
+        <div class="profile-section">
+            <img src="photo-5.jpg" alt="Shimzo" class="profile-icon">
+            <img src="Cover_house_party.png" alt="Cover" class="cover-image">
+        </div>
+
+        <div class="links-section">
+            <div class="platform-section">
+                <h3 class="section-title">Écouter maintenant</h3>
+                <a href="https://open.spotify.com/intl-fr/artist/08samoL8phVrjGCsCJBLlS?si=qIJreBEISLmOOqaZld0AyA" class="link-button" target="_blank">
+                    <i class="fab fa-spotify spotify"></i>
+                    Spotify
+                </a>
+                <a href="http://itunes.apple.com/album/id/1837578222" class="link-button" target="_blank">
+                    <i class="fab fa-apple apple-music"></i>
+                    Apple Music
+                </a>
+                <a href="https://link.deezer.com/s/30Y2fmJhXUQ0gLNVcBXQY" class="link-button deezer" target="_blank">
+                    <i class="fab fa-deezer"></i>
+                    <span>Deezer</span>
+                </a>
+            </div>
+
+            <div class="platform-section">
+                <h3 class="section-title">Short/Clip officiel</h3>
+                <a href="https://youtube.com/@shimzo.officiel?si=C_EXDNFmlSqtNq0E" class="link-button" target="_blank">
+                    <i class="fab fa-youtube youtube"></i>
+                    YouTube
+                </a>
+            </div>
+
+            <div class="platform-section">
+                <h3 class="section-title">Réseaux sociaux</h3>
+                <a href="https://www.instagram.com/shimzofficiel?igsh=bjJ1bjkyMWd4dDFu&utm_source=qr" class="link-button" target="_blank">
+                    <i class="fab fa-instagram instagram"></i>
+                    Instagram
+                </a>
+                <a href="https://www.tiktok.com/@shimzoff?_t=ZN-8zG4u6pW8Ig&_r=1" class="link-button" target="_blank">
+                    <i class="fab fa-tiktok tiktok"></i>
+                    TikTok
+                </a>
+                <a href="https://www.snapchat.com/add/shimzomoni?share_id=z7sSwCIdQcO_AZOIZCVO8g&locale=fr_FR" class="link-button" target="_blank">
+                    <i class="fab fa-snapchat snapchat"></i>
+                    Snapchat
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

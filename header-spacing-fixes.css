@@ -1,0 +1,74 @@
+/* Corrections header et espacements */
+
+/* Header transparent qui descend avec le scroll */
+header {
+    position: relative !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+}
+
+header nav {
+    background: transparent !important;
+    padding: 1rem 1.5rem !important;
+}
+
+header .flex {
+    background: transparent !important;
+}
+
+header img {
+    height: 8rem !important;
+    opacity: 0.9 !important;
+}
+
+header a {
+    color: rgba(255, 255, 255, 0.8) !important;
+    transition: all 0.3s ease !important;
+}
+
+header a:hover {
+    color: rgba(255, 255, 255, 1) !important;
+}
+
+/* Espacements uniformes entre sections */
+#hero-section {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#nouveaute {
+    margin: 0 !important;
+    padding: 4rem 1.5rem !important;
+}
+
+#playlists {
+    margin: 0 !important;
+    padding: 4rem 1.5rem !important;
+}
+
+#tournee {
+    margin: 0 !important;
+    padding: 4rem 1.5rem !important;
+}
+
+#merch {
+    margin: 0 !important;
+    padding: 4rem 1.5rem !important;
+}
+
+#contact {
+    margin: 0 !important;
+    padding: 4rem 1.5rem !important;
+}
+
+/* Assurer la cohérence visuelle */
+section {
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+}
+
+/* Footer */
+footer {
+    margin: 0 !important;
+    padding: 3rem 1.5rem !important;
+}

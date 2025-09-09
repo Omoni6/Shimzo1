@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shimzo - House Party Experience</title>
+    <!-- Preload critical resources -->
+    <link rel="preload" href="./Logo_shimzo_nobg.png" as="image">
+    <link rel="preload" href="./vrai_short_youtube.mp4" as="video" type="video/mp4">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" as="style">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="./fix-spacing.css">
+    <link rel="stylesheet" href="./performance-optimization.css">
+    <link rel="stylesheet" href="senior-dev-fixes.css">
+    <link rel="stylesheet" href="hero-image-fix.css">
+    <link rel="stylesheet" href="./section-spacing-fix.css">
+    <link rel="stylesheet" href="./hero-space-fix.css">
+    <link rel="stylesheet" href="./cursor-section-fixes.css">
+    <link rel="stylesheet" href="./ui-fixes.css">
+    <link rel="stylesheet" href="./disable-animations.css">
+    <link rel="stylesheet" href="./playlist-fixes.css">
+    <script src="./cursor-handler.js"></script>
+    <!-- Preload des ressources critiques -->
+    <link rel="preload" href="./Logo_shimzo_nobg.png" as="image" type="image/png">
+    <link rel="preload" href="./photo-5.jpg" as="image" type="image/jpeg">
+    <link rel="preload" href="./Hero_video.mp4" as="video" type="video/mp4">
+    <link rel="prefetch" href="./short_section_news.mp4" as="video" type="video/mp4">
+<!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        
+        // Configuration initiale sans consentement
+        gtag('js', new Date());
+        gtag('config', 'GA_MEASUREMENT_ID', {
+            'anonymize_ip': true,
+            'storage': 'none',
+            'ad_storage': 'denied',
+            'analytics_storage': 'denied'
+        });
+        
+        // Fonction pour activer GA4 avec consentement
+        window.enableGA4 = function() {
+            gtag('consent', 'update', {
+                'ad_storage': 'granted',
+                'analytics_storage': 'granted'
+            });
+            console.log('Google Analytics 4 activé');
+        };
+        
+        // Fonction pour désactiver GA4
+        window.disableGA4 = function() {
+            gtag('consent', 'update', {
+                'ad_storage': 'denied',
+                'analytics_storage': 'denied'
+            });
+            console.log('Google Analytics 4 désactivé');
+        };
+    </script>
+    
+    <!-- Spotify Analytics / Pixel -->
+    <script>
+        // Configuration Spotify Analytics
+        window.spotifyAnalyticsEnabled = false;
+        
+        // Fonction pour activer Spotify Analytics
+        window.enableSpotifyAnalytics = function() {
+            if (!window.spotifyAnalyticsEnabled) {
+                // Ici vous pouvez ajouter le code Spotify Pixel/Analytics
+                // Exemple: Spotify Ad Analytics ou Spotify for Artists tracking
+                
+                // Tracking des écoutes Spotify
+                window.trackSpotifyPlay = function(trackName, artistName) {
+                    if (typeof gtag !== 'undefined') {
+                        gtag('event', 'spotify_play', {
+                            'track_name': trackName,
+                            'artist_name': artistName,
+                            'platform': 'spotify'
+                        });
+                    }
+                };
+                
+                window.spotifyAnalyticsEnabled = true;
+                console.log('Spotify Analytics activé');
+            }
+        };
+        
+        // Fonction pour désactiver Spotify Analytics
+        window.disableSpotifyAnalytics = function() {
+            window.spotifyAnalyticsEnabled = false;
+            window.trackSpotifyPlay = function() {}; // Fonction vide
+            console.log('Spotify Analytics désactivé');
+        };
+    </script>
+    
+    <!-- Spotify Analytics/Pixel -->
+    <script>
+        // Configuration Spotify Analytics
+        window.spotifyAnalytics = {
+            enabled: false,
+            trackingId: 'SPOTIFY_TRACKING_ID', // À remplacer par votre ID Spotify
+            
+            // Fonction pour initialiser Spotify Analytics
+            init: function() {
+                if (!this.enabled) return;
+                
+                // Chargement du script Spotify Pixel
+                const script = document.createElement('script');
+                script.src = 'https://spclient.wg.spotify.com/ads-sdk/sdk.js';
+                script.async = true;
+                document.head.appendChild(script);
+                
+                script.onload = () => {
+                    if (window.sp && window.sp.init) {
+                        window.sp.init(this.trackingId);
+                        console.log('Spotify Analytics initialisé');
+                    }
+                };
+            },
+            
+            // Fonction pour tracker les événements
+            track: function(eventName, data = {}) {
+                if (!this.enabled || !window.sp) return;
+                
+                try {
+                    window.sp.track(eventName, data);
+                    console.log('Spotify Analytics - Événement tracké:', eventName, data);
+                } catch (error) {
+                    console.warn('Erreur Spotify Analytics:', error);
+                }
+            }
+        };
+        
+        // Fonction pour activer Spotify Analytics
+        window.enableSpotifyAnalytics = function() {
+            window.spotifyAnalytics.enabled = true;
+            window.spotifyAnalytics.init();
+            console.log('Spotify Analytics activé');
+        };
+        
+        // Fonction pour désactiver Spotify Analytics
+        window.disableSpotifyAnalytics = function() {
+            window.spotifyAnalytics.enabled = false;
+            console.log('Spotify Analytics désactivé');
+        };
+    </script>
+    </head>
+    
+    <style>
+        * {
+            font-family: 'Montserrat', sans-serif;
+            cursor: none;
+        }
+        
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            will-change: transform;
+        }
+        
+        .glassmorphism-dark {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5), 0 0 40px rgba(255, 0, 255, 0.3);
+        }
+        
+        .stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate, move 10s infinite linear;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes move {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100vw + 100px)); }
+        }
+
+        /* Animations spectaculaires */
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Effets de glow améliorés */
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5), 0 0 40px rgba(255, 0, 255, 0.3), 0 0 60px rgba(0, 255, 255, 0.2);
+        }
+        
+        /* Classe hidden pour les popups */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Styles pour la bannière de cookies - Format carré compact */
+        /* Ces styles sont déjà définis plus bas dans le code, suppression pour éviter les doublons */
+        
+        .neon-glow:hover {
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 0 60px rgba(255, 0, 255, 0.5), 0 0 90px rgba(0, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        /* Animations de pulsation pour les boutons */
+        @keyframes pulse {
+            0%, 100% { transform: scale3d(1, 1, 1); }
+            50% { transform: scale3d(1.05, 1.05, 1); }
+        }
+
+        .animate-pulse-slow {
+            animation: pulse 3s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        /* Effet de parallax pour les sections */
+        .parallax-section {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        /* Amélioration des glassmorphism */
+        .glassmorphism {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glassmorphism:hover {
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        /* Effets de morphing */
+        .morph-effect {
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Animation de typing pour les titres */
+        .typing-effect {
+            overflow: hidden;
+            border-right: 2px solid rgba(0, 255, 255, 0.8);
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: rgba(0, 255, 255, 0.8); }
+        }
+
+        /* Effets 3D pour les cartes */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            will-change: transform;
+        }
+
+        .card-3d:hover {
+            transform: rotateY(10deg) rotateX(5deg) translateZ(20px);
+        }
+
+        /* Particules personnalisées */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,255,255,0.8) 0%, rgba(255,0,255,0.4) 100%);
+            box-shadow: 0 0 10px rgba(0,255,255,0.5);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8), 0 0 20px rgba(0, 255, 255, 0.6);
+        }
+        
+        .neon-text-white-pink {
+            color: white;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.6), 0 0 30px rgba(255, 20, 147, 0.4);
+            -webkit-text-stroke: 1px rgba(255, 20, 147, 0.6);
+        }
+        
+        .custom-cursor {
+            position: fixed;
+            width: 32px;
+            height: 32px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.8;
+            mix-blend-mode: normal;
+            border-radius: 50%;
+        }
+        
+        .custom-cursor img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        /* Styles pour la page de chargement */
+        .loading-spinner {
+            display: inline-block;
+            position: relative;
+            width: 64px;
+            height: 64px;
+        }
+        
+        .spinner-ring {
+            box-sizing: border-box;
+            display: block;
+            position: absolute;
+            width: 51px;
+            height: 51px;
+            margin: 6px;
+            border: 6px solid #fff;
+            border-radius: 50%;
+            animation: spinner-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+            border-color: #00ffff transparent transparent transparent;
+        }
+        
+        .spinner-ring:nth-child(1) { animation-delay: -0.45s; }
+        .spinner-ring:nth-child(2) { animation-delay: -0.3s; }
+        .spinner-ring:nth-child(3) { animation-delay: -0.15s; }
+        
+        @keyframes spinner-ring {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .neon-border {
+            border: 2px solid transparent;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: exclude;
+        }
+        
+        .video-overlay {
+            background: linear-gradient(45deg, rgba(0,255,255,0.1), rgba(255,0,255,0.1));
+        }
+        
+        .popup-overlay {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .animate-pulse-neon {
+            animation: pulse-neon 2s infinite;
+        }
+        
+        @keyframes pulse-neon {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 0 40px rgba(255, 0, 255, 0.4);
+            }
+        }
+        
+        /* Supprimer toute couleur bleue des widgets Spotify */
+        #playlists iframe {
+            background: transparent !important;
+        }
+        
+        #playlists .glassmorphism {
+            background: rgba(15, 15, 35, 0.6) !important;
+        }
+        
+        /* Bannière de cookies */
+        .cookie-banner {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            height: 200px;
+            background: rgba(15, 15, 35, 0.95) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+            padding: 15px 20px;
+            z-index: 10000 !important;
+            transform: translateY(-100%);
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            display: block !important;
+        }
+        
+        .cookie-banner.show {
+            transform: translateY(0) !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+        
+        .cookie-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+        
+        .cookie-text {
+            flex: 1;
+            color: white;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .cookie-buttons {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        
+        .cookie-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .cookie-btn.accept {
+            background: rgba(0, 255, 255, 0.8);
+            color: #0f0f23;
+        }
+        
+        .cookie-btn.accept:hover {
+            background: rgba(0, 255, 255, 1);
+            transform: translateY(-2px);
+        }
+        
+        .cookie-btn.decline {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .cookie-btn.decline:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .cookie-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .cookie-text {
+                font-size: 13px;
+            }
+            
+            .cookie-buttons {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .cookie-btn {
+                flex: 1;
+                max-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body class="text-white overflow-x-hidden" style="background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%); margin: 0; padding: 0;">
+    <!-- Page de chargement -->
+    <div id="loading-screen" class="fixed inset-0 z-[9999] flex items-center justify-center" style="background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);">
+        <div class="text-center">
+            <div class="mb-8">
+                <div class="w-32 h-32 mx-auto glassmorphism rounded-full p-2 animate-pulse flex items-center justify-center">
+                    <img src="./photo-5.jpg" alt="Shimzo Profile" class="w-28 h-28 rounded-full object-cover" style="object-position: center 20%; transform: scale(1.2);">
+                </div>
+            </div>
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+            </div>
+            <p class="text-white mt-4 text-lg neon-text">Chargement...</p>
+        </div>
+    </div>
+    <!-- Curseur personnalisé -->
+    <div class="custom-cursor">
+        <img src="./omoni logo avec fond.png" alt="Cursor" class="w-8 h-8 opacity-80" loading="lazy">
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50">
+        <nav class="container mx-auto px-6 py-2">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="./Logo_shimzo_nobg.png" alt="Shimzo Logo" class="h-36 w-auto" loading="eager">
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#nouveaute" class="hover:text-cyan-400 transition-colors">News</a>
+                    <a href="#tournee" class="hover:text-cyan-400 transition-colors">Tour</a>
+                    <a href="#playlists" class="hover:text-cyan-400 transition-colors">Playlists</a>
+                    <a href="#merch" class="hover:text-cyan-400 transition-colors">Merch</a>
+                    <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="https://www.instagram.com/shimzofficiel?igsh=bjJ1bjkyMWd4dDFu&utm_source=qr" target="_blank" class="hover:text-pink-400 transition-colors text-xl"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@shimzoff?_t=ZN-8zG4u6pW8Ig&_r=1" target="_blank" class="hover:text-pink-400 transition-colors text-xl"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.snapchat.com/add/shimzomoni?share_id=z7sSwCIdQcO_AZOIZCVO8g&locale=fr_FR" target="_blank" class="hover:text-yellow-400 transition-colors text-xl"><i class="fab fa-snapchat"></i></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Section Hero -->
+    <section id="hero-section" class="min-h-screen flex items-center justify-center relative overflow-hidden" style="background-image: url('./photo-1.jpg'); background-size: cover; background-position: center; margin: 0; padding: 0;">
+        <div class="particles-container" id="heroParticles"></div>
+        <!-- <div class="absolute inset-0 gradient-bg opacity-20"></div> -->
+        <video id="hero-video" autoplay muted loop playsinline preload="metadata" class="absolute inset-0 w-full h-full object-cover opacity-10">
+            <source src="Hero_video.mp4" type="video/mp4">
+        </video>
+        <div class="relative z-10 text-center">
+                <button id="join-party-btn" class="bg-white/20 backdrop-blur-sm border border-white/30 text-white px-8 py-3 rounded-full text-base font-medium transition-all duration-300 hover:bg-blue-500/30 hover:scale-105 hover:animate-pulse" style="box-shadow: 0 0 20px rgba(59, 130, 246, 0.6), 0 0 40px rgba(59, 130, 246, 0.4); text-shadow: 0 0 10px rgba(59, 130, 246, 0.8);">
+                    Rejoindre
+                </button>
+            </div>
+    </section>
+
+    <!-- Section Nouveauté -->
+    <section id="nouveaute" class="px-6 relative" style="background-image: url('./section nouveauté.png'); background-size: cover; background-position: center; margin: 0; padding-top: 2rem; padding-bottom: 2rem;">
+        <div class="particles-container" id="newsParticles"></div>
+        <!-- <div class="absolute inset-0" style="background: rgba(15, 15, 35, 0.3);"></div> -->
+        <div class="container mx-auto relative z-10">
+            <h2 class="text-4xl font-bold text-center mb-6 neon-text">NEWS</h2>
+            <div class="space-y-8">
+                <div class="glassmorphism p-8 rounded-2xl card-3d morph-effect">
+                    <h3 class="text-2xl font-bold mb-4 neon-text-white-pink text-center typing-animation">Nouveau Single</h3>
+                    <p class="text-lg mb-6 text-center">House Party est disponible sur vos plateformes</p>
+                    <div class="video-overlay p-4 rounded-xl relative card-3d max-w-2xl mx-auto">
+                        <video id="newsVideo" autoplay loop preload="metadata" class="w-full rounded-lg" controls>
+                            <source src="short_section_news.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <button onclick="window.open('./lien_reseaux_shimzo.html', '_blank')" class="glassmorphism p-6 rounded-xl hover:neon-glow transition-all cursor-pointer w-full max-w-md text-left card-3d morph-effect pulse-animation">
+                        <h4 class="text-xl font-semibold mb-2 neon-text-white-pink">Écoute Maintenant</h4>
+                        <p>Disponible sur toutes les plateformes de streaming</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Playlists -->
+    <section id="playlists" class="py-12 px-6 relative" style="background: transparent !important;">
+        <div class="stars-container" id="starsContainer"></div>
+        <div class="container mx-auto relative z-10">
+            <h2 class="text-4xl font-bold text-center mb-12 neon-text">PLAYLISTS</h2>
+            <div class="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto">
+                <!-- Shim's Artist -->
+                <div class="spotify-widget-card">
+                    <iframe 
+                        style="border-radius:12px" 
+                        src="https://open.spotify.com/embed/artist/2fLcZ0vnGv3nJnSPA4Sx6x?utm_source=generator&theme=0" 
+                        width="300" 
+                        height="380" 
+                        frameBorder="0" 
+                        allowfullscreen="" 
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+                
+                <!-- Papa Noël Track -->
+                <div class="spotify-widget-card spotify-widget-featured">
+                    <iframe 
+                        style="border-radius:12px" 
+                        src="https://open.spotify.com/embed/track/5j7BCLQBJNe6SnU5isji1Y?utm_source=generator&theme=0" 
+                        width="300" 
+                        height="320" 
+                        frameBorder="0" 
+                        allowfullscreen="" 
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+                
+                <!-- Shimzo Artist -->
+                <div class="spotify-widget-card">
+                    <iframe 
+                        style="border-radius:12px" 
+                        src="https://open.spotify.com/embed/artist/08samoL8phVrjGCsCJBLlS?utm_source=generator&theme=0" 
+                        width="300" 
+                        height="380" 
+                        frameBorder="0" 
+                        allowfullscreen="" 
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Tournée -->
+    <section id="tournee" class="py-8 px-6" style="background: rgba(15, 15, 35, 0.3);">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-6 neon-text">TOUR</h2>
+            <div class="text-center">
+                <div class="glassmorphism p-12 rounded-2xl hover:neon-glow transition-all max-w-2xl mx-auto">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Dates prochainement disponibles</h3>
+
+                    </div>
+                    <div class="space-y-4">
+                        <p class="text-white font-semibold">Restez connectés pour les prochaines sorties</p>
+                        <p class="text-white font-semibold">Préventes exclusives pour les abonnés</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Merch -->
+    <section id="merch" class="py-8 px-6 relative" style="background: rgba(15, 15, 35, 0.2);">
+        <div class="particles-container" id="merchParticles"></div>
+        <div class="container mx-auto relative z-10">
+            <h2 class="text-4xl font-bold text-center mb-6 neon-text">MERCH</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Casquette -->
+                <a href="https://buy.stripe.com/dRmbJ29WC91n0Nd0fJ18c00" target="_blank" class="block">
+                    <div class="glassmorphism p-6 rounded-2xl hover:neon-glow transition-all group cursor-pointer card-3d morph-effect">
+                        <div class="aspect-square mb-6 overflow-hidden rounded-xl bg-white/5">
+                            <img src="./Shimzo_Logo_Cap_Mockup.png" alt="Casquette Shimzo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Casquette Shimzo</h3>
+                        <p class="text-gray-300 text-sm mb-4">Accessoire indispensable</p>
+                        <div class="text-xl font-bold text-white">20€</div>
+                        <div class="mt-4 text-center">
+                            <span class="inline-block glassmorphism-dark px-6 py-2 rounded-full text-white font-semibold hover:neon-glow transition-all">
+                                Acheter maintenant
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Vinyl -->
+                <a href="https://buy.stripe.com/aFabJ2d8O5Pb7bB7Ib18c01" target="_blank" class="block">
+                    <div class="glassmorphism p-6 rounded-2xl hover:neon-glow transition-all group cursor-pointer card-3d morph-effect">
+                        <div class="aspect-square mb-6 overflow-hidden rounded-xl bg-white/5">
+                            <img src="./Shimzo_House_Party_Vinyl_Mockup.png" alt="Vinyl House Party" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Vinyl House Party</h3>
+                        <p class="text-gray-300 text-sm mb-4">Édition limitée collector</p>
+                        <div class="text-xl font-bold text-white">35€</div>
+                        <div class="mt-4 text-center">
+                            <span class="inline-block glassmorphism-dark px-6 py-2 rounded-full text-white font-semibold hover:neon-glow transition-all">
+                                Acheter maintenant
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button id="collection-btn" class="glassmorphism px-8 py-3 rounded-full text-white font-semibold hover:neon-glow transition-all pulse-animation morph-effect">
+                    Voir toute la collection
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="py-20 px-6" style="background: rgba(15, 15, 35, 0.4);">
+        <div class="container mx-auto max-w-4xl text-center">
+            <h2 class="text-4xl font-bold mb-12 neon-text">CONTACT</h2>
+            
+            <!-- Booking en évidence -->
+            <div class="glassmorphism p-6 md:p-12 rounded-2xl mb-8">
+                <h3 class="text-xl md:text-3xl font-bold mb-6 neon-text-white-pink text-center md:text-left">BOOKING</h3>
+                <p class="text-lg md:text-xl mb-8 text-white text-center md:text-left">Pour les demandes de booking et collaborations professionnelles</p>
+                <div class="text-center md:text-left">
+                    <button id="contact-popup-btn" class="inline-block glassmorphism-dark px-6 md:px-8 py-3 md:py-4 rounded-full text-white font-semibold hover:neon-glow transition-all hover:scale-105 pulse-animation morph-effect text-sm md:text-base">
+                        📧 Envoyer un message
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Collaboration Marque -->
+            <div class="glassmorphism p-6 md:p-12 rounded-2xl mb-8">
+                <h3 class="text-xl md:text-3xl font-bold mb-6 neon-text-white-pink text-center md:text-left">COLLABORATION MARQUE</h3>
+                <p class="text-lg md:text-xl mb-8 text-white text-center md:text-left">Partenariats et collaborations avec les marques</p>
+                <div class="text-center md:text-left">
+                    <button id="collaboration-popup-btn" class="inline-block glassmorphism-dark px-6 md:px-8 py-3 md:py-4 rounded-full text-white font-semibold hover:neon-glow transition-all hover:scale-105 pulse-animation morph-effect text-sm md:text-base">
+                        🤝 Proposer une collaboration
+                    </button>
+                </div>
+            </div>
+            
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 glassmorphism-dark">
+        <div class="container mx-auto text-center">
+            <div class="text-3xl font-bold neon-text mb-6">SHIMZO</div>
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="https://www.instagram.com/shimzofficiel?igsh=bjJ1bjkyMWd4dDFu&utm_source=qr" target="_blank" class="hover:text-pink-400 transition-colors text-2xl"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@shimzoff?_t=ZN-8zG4u6pW8Ig&_r=1" target="_blank" class="hover:text-pink-400 transition-colors text-2xl"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.snapchat.com/add/shimzomoni?share_id=z7sSwCIdQcO_AZOIZCVO8g&locale=fr_FR" target="_blank" class="hover:text-yellow-400 transition-colors text-2xl"><i class="fab fa-snapchat"></i></a>
+                <a href="https://youtube.com/@shimzo.officiel?si=C_EXDNFmlSqtNq0E" target="_blank" class="hover:text-red-400 transition-colors text-2xl"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="text-gray-400">&copy; 2025 Shimzo. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+
+
+    <!-- Popup Contact -->
+    <div id="contact-popup" class="fixed inset-0 popup-overlay z-[10001] flex items-start justify-center hidden">
+        <div class="glassmorphism p-6 rounded-2xl max-w-md w-full mx-4 neon-glow animate-slide-down" style="width: 380px; background-image: url('./image 1_1.jpg'); background-size: cover; background-position: center top; background-blend-mode: overlay; background-repeat: no-repeat;">
+            <h3 class="text-2xl font-bold mb-4 text-center neon-text">CONTACT BOOKING</h3>
+            <p class="text-center mb-6 text-white">Envoyez votre demande de booking ou collaboration</p>
+            <form id="contact-form" class="space-y-4">
+                <input type="text" id="contact-name" placeholder="Votre nom" required oninvalid="this.setCustomValidity('Veuillez remplir ce champ')" oninput="this.setCustomValidity('')" class="w-full p-3 rounded-lg border border-cyan-400/30 focus:border-cyan-400 focus:outline-none text-white" style="background: rgba(15, 15, 35, 0.3);">
+                <input type="email" id="contact-email" placeholder="Votre email" required oninvalid="this.setCustomValidity('Veuillez entrer une adresse email valide')" oninput="this.setCustomValidity('')" class="w-full p-3 rounded-lg border border-cyan-400/30 focus:border-cyan-400 focus:outline-none text-white" style="background: rgba(15, 15, 35, 0.3);">
+                <textarea id="contact-message" placeholder="Votre message" required oninvalid="this.setCustomValidity('Veuillez remplir ce champ')" oninput="this.setCustomValidity('')" rows="5" class="w-full p-3 rounded-lg border border-cyan-400/30 focus:border-cyan-400 focus:outline-none text-white resize-none" style="background: rgba(15, 15, 35, 0.3);"></textarea>
+                <button type="submit" class="w-full glassmorphism-dark py-3 rounded-lg neon-glow hover:scale-105 transition-transform text-white font-semibold">
+                    📧 Envoyer le message
+                </button>
+            </form>
+            <button id="close-contact-popup" class="absolute top-4 right-4 text-2xl hover:text-red-400 transition-colors text-white bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-70">&times;</button>
+        </div>
+    </div>
+
+    <!-- Popup Rejoindre la Party -->
+    <div id="party-popup" class="fixed inset-0 popup-overlay z-[10001] flex items-center justify-center hidden">
+        <div class="glassmorphism p-6 rounded-2xl max-w-md w-full mx-4 neon-glow animate-slide-down" style="width: 380px; background-image: url('./image_video_news.png'); background-size: cover; background-position: center center; background-blend-mode: overlay; background-repeat: no-repeat; border: 2px solid #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);">
+            <h3 class="text-2xl font-bold mb-4 text-center neon-text">Rejoins la House Party</h3>
+            <p class="text-center mb-6 text-white">Inscris-toi pour recevoir les dernières news et invitations exclusives</p>
+            <form id="party-form" class="space-y-4">
+                <input type="email" id="party-email" placeholder="ton@email.com" required oninvalid="this.setCustomValidity('Veuillez entrer une adresse email valide')" oninput="this.setCustomValidity('')" class="w-full p-3 rounded-lg border border-blue-400/30 focus:border-blue-400 focus:outline-none text-white" style="background: rgba(15, 15, 35, 0.3);">
+                <button type="submit" class="w-full glassmorphism-dark py-3 rounded-lg neon-glow hover:scale-105 transition-transform text-white font-semibold">
+                    S'inscrire à la Party
+                </button>
+            </form>
+            <button id="close-party-popup" class="absolute top-4 right-4 text-2xl hover:text-red-400 transition-colors text-white bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-70">&times;</button>
+        </div>
+    </div>
+
+    <!-- Popup Création en cours -->
+    <div id="creation-popup" class="fixed inset-0 popup-overlay z-[10001] flex items-center justify-center hidden">
+        <div class="glassmorphism p-8 rounded-2xl max-w-md w-full mx-4 neon-glow animate-slide-down text-center" style="width: 380px;">
+            <div class="text-6xl mb-4">🎨</div>
+            <h3 class="text-2xl font-bold mb-4 neon-text">CRÉATION EN COURS</h3>
+            <p class="text-white mb-6">La collection complète arrive bientôt ! Restez connectés pour découvrir toutes nos créations exclusives.</p>
+            <div class="flex justify-center mb-4">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-cyan-400"></div>
+            </div>
+            <button id="close-creation-popup" class="glassmorphism-dark px-6 py-2 rounded-full text-white font-semibold hover:neon-glow transition-all">
+                Fermer
+            </button>
+            <button id="close-creation-popup-x" class="absolute top-4 right-4 text-2xl hover:text-red-400 transition-colors text-white bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-70">&times;</button>
+        </div>
+    </div>
+
+    <!-- Popup Collaboration Marque -->
+    <div id="collaboration-popup" class="fixed inset-0 popup-overlay z-[10001] flex items-start justify-center hidden">
+        <div class="glassmorphism p-6 rounded-2xl max-w-md w-full mx-4 neon-glow animate-slide-down" style="width: 420px; background-image: url('./gallery4.png'); background-size: cover; background-position: center center; background-blend-mode: overlay; background-repeat: no-repeat;">
+            <h3 class="text-xl font-bold mb-4 text-center neon-text" style="line-height: 1.2;">COLLABORATION MARQUE</h3>
+            <p class="text-center mb-6 text-white">Proposez-nous votre projet de collaboration</p>
+            <form id="collaboration-form" class="space-y-4">
+                <input type="text" id="collaboration-brand" placeholder="Nom de la marque" required oninvalid="this.setCustomValidity('Veuillez remplir ce champ')" oninput="this.setCustomValidity('')" class="w-full p-3 rounded-lg border border-cyan-400/30 focus:border-cyan-400 focus:outline-none text-white" style="background: rgba(15, 15, 35, 0.3);">
+                <input type="email" id="collaboration-email" placeholder="Email de contact" required oninvalid="this.setCustomValidity('Veuillez entrer une adresse email valide')" oninput="this.setCustomValidity('')" class="w-full p-3 rounded-lg border border-cyan-400/30 focus:border-cyan-400 focus:outline-none text-white" style="background: rgba(15, 15, 35, 0.3);">
+                <select id="collaboration-type" required oninvalid="this.setCustomValidity('Veuillez sélectionner une option')" onchange="this.setCustomValidity('')" class="w-full p-3 rounded-lg border border-cyan-400/30 focus:border-cyan-400 focus:outline-none text-white" style="background: rgba(15, 15, 35, 0.3);">
+                    <option value="">Type de collaboration</option>
+                    <option value="sponsoring">Sponsoring</option>
+                    <option value="partenariat">Partenariat</option>
+                    <option value="ambassadeur">Programme ambassadeur</option>
+                    <option value="evenement">Événement</option>
+                    <option value="autre">Autre</option>
+                </select>
+                <textarea id="collaboration-message" placeholder="Décrivez votre projet de collaboration" required oninvalid="this.setCustomValidity('Veuillez remplir ce champ')" oninput="this.setCustomValidity('')" rows="4" class="w-full p-3 rounded-lg border border-cyan-400/30 focus:border-cyan-400 focus:outline-none text-white resize-none" style="background: rgba(15, 15, 35, 0.3);"></textarea>
+                <button type="submit" class="w-full glassmorphism-dark py-3 rounded-lg neon-glow hover:scale-105 transition-transform text-white font-semibold">
+                    🤝 Envoyer la proposition
+                </button>
+            </form>
+            <button id="close-collaboration-popup" class="absolute top-4 right-4 text-2xl hover:text-red-400 transition-colors text-white bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-70">&times;</button>
+        </div>
+    </div>
+
+    <!-- Bannière de cookies -->
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                🍪 Ce site utilise des cookies pour améliorer votre expérience de navigation et analyser le trafic. En continuant, vous acceptez notre utilisation des cookies.
+            </div>
+            <div class="cookie-buttons">
+                <button id="accept-cookies" class="cookie-btn accept">Accepter</button>
+                <button id="decline-cookies" class="cookie-btn decline">Refuser</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gestion de la bannière de cookies
+        const cookieBanner = document.getElementById('cookie-banner');
+        const acceptCookies = document.getElementById('accept-cookies');
+        const declineCookies = document.getElementById('decline-cookies');
+        
+        // Vérifier si l'utilisateur a déjà fait un choix (avec option de forçage via URL)
+        const cookieConsent = localStorage.getItem('shimzo-cookie-consent');
+        const params = new URLSearchParams(window.location.search);
+        const forceShowCookies = params.get('showCookies') === '1';
+        if (!cookieConsent || forceShowCookies) {
+            // Afficher la bannière après 3 secondes
+            setTimeout(() => {
+                if (cookieBanner) {
+                    cookieBanner.classList.add('show');
+                }
+            }, 3000);
+        }
+
+        // Helper de test: réinitialiser le consentement
+        window.resetCookieConsent = () => {
+            localStorage.removeItem('shimzo-cookie-consent');
+            localStorage.removeItem('shimzo-cookie-date');
+            if (cookieBanner) cookieBanner.classList.add('show');
+        };
+
+        // Accepter les cookies
+        acceptCookies.addEventListener('click', () => {
+            localStorage.setItem('shimzo-cookie-consent', 'accepted');
+            localStorage.setItem('shimzo-cookie-date', new Date().toISOString());
+            cookieBanner.classList.remove('show');
+            
+            // Activer Google Analytics 4
+            if (typeof window.enableGA4 === 'function') {
+                window.enableGA4();
+            }
+            
+            // Activer Spotify Analytics
+            if (typeof window.enableSpotifyAnalytics === 'function') {
+                window.enableSpotifyAnalytics();
+            }
+            
+            console.log('Cookies acceptés - Services analytiques activés');
+        });
+
+        // Refuser les cookies
+        declineCookies.addEventListener('click', () => {
+            localStorage.setItem('shimzo-cookie-consent', 'declined');
+            localStorage.setItem('shimzo-cookie-date', new Date().toISOString());
+            cookieBanner.classList.remove('show');
+            
+            // Désactiver Google Analytics 4
+            if (typeof window.disableGA4 === 'function') {
+                window.disableGA4();
+            }
+            
+            // Désactiver Spotify Analytics
+            if (typeof window.disableSpotifyAnalytics === 'function') {
+                window.disableSpotifyAnalytics();
+            }
+            
+            console.log('Cookies refusés - Services analytiques désactivés');
+        });
+
+        // Masquer la bannière si on clique en dehors
+         cookieBanner.addEventListener('click', (e) => {
+             if (e.target === cookieBanner) {
+                 // Ne pas fermer automatiquement, forcer le choix
+             }
+         });
+
+        // Navigation fluide
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // GSAP Animations (à implémenter dans la prochaine étape)
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animation d'entrée pour le titre principal
+        gsap.from("h1", {
+            duration: 2,
+            y: 100,
+            opacity: 0,
+            ease: "power3.out"
+        });
+
+        // Animations au scroll pour les sections (exclut la section playlist)
+        gsap.utils.toArray('section').forEach(section => {
+            // Exclure la section playlist de l'animation
+            if (!section.id || section.id !== 'playlists') {
+                gsap.from(section.children, {
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 80%",
+                        end: "bottom 20%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 1,
+                    stagger: 0.2
+                });
+            }
+        });
+        
+        // Animation des étoiles
+        function createStars() {
+            const starsContainer = document.getElementById('starsContainer');
+            if (!starsContainer) return;
+            
+            function createStar() {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Taille aléatoire entre 1px et 4px
+                const size = Math.random() * 3 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                
+                // Position verticale aléatoire
+                star.style.top = Math.random() * 100 + '%';
+                
+                // Position de départ à gauche de l'écran
+                star.style.left = '-10px';
+                
+                // Couleur uniquement blanche
+                star.style.background = '#ffffff';
+                
+                // Durée d'animation aléatoire
+                const duration = Math.random() * 15 + 10; // Entre 10 et 25 secondes
+                star.style.animationDuration = `2s, ${duration}s`;
+                
+                // Délai d'animation aléatoire pour le scintillement
+                star.style.animationDelay = `${Math.random() * 2}s, 0s`;
+                
+                starsContainer.appendChild(star);
+                
+                // Supprimer l'étoile après l'animation
+                setTimeout(() => {
+                    if (star.parentNode) {
+                        star.parentNode.removeChild(star);
+                    }
+                }, duration * 1000);
+            }
+            
+            // Créer une nouvelle étoile toutes les 500ms
+            setInterval(createStar, 500);
+            
+            // Créer quelques étoiles initiales
+            for (let i = 0; i < 10; i++) {
+                setTimeout(createStar, i * 100);
+            }
+        }
+        
+        // Démarrer l'animation des étoiles
+        createStars();
+        
+        // Autoplay vidéo NEWS au survol de la section
+        const newsVideo = document.getElementById('newsVideo');
+        const newsSection = document.getElementById('nouveaute');
+        
+        if (newsVideo && newsSection) {
+            // Intersection Observer pour détecter quand la section entre dans la vue
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // La section est visible, démarrer la vidéo
+                        newsVideo.play().catch(e => {
+                            console.log('Autoplay bloqué par le navigateur:', e);
+                        });
+                    } else {
+                        // La section n'est plus visible, mettre en pause
+                        newsVideo.pause();
+                    }
+                });
+            }, {
+                threshold: 0.5 // Déclencher quand 50% de la section est visible
+            });
+            
+            observer.observe(newsSection);
+            
+            // Événement hover supplémentaire sur la vidéo elle-même
+            newsVideo.addEventListener('mouseenter', () => {
+                newsVideo.play().catch(e => {
+                    console.log('Autoplay bloqué par le navigateur:', e);
+                });
+            });
+            
+            newsVideo.addEventListener('mouseleave', () => {
+                // Ne pas mettre en pause au survol pour une meilleure UX
+                // newsVideo.pause();
+            });
+        }
+
+        // Forcer le démarrage de la vidéo hero
+        const heroVideo = document.getElementById('hero-video');
+        if (heroVideo) {
+            heroVideo.addEventListener('loadeddata', () => {
+                heroVideo.play().catch(e => console.log('Autoplay prevented:', e));
+            });
+            
+            // S'assurer que la vidéo tourne en boucle
+            heroVideo.addEventListener('ended', () => {
+                heroVideo.currentTime = 0;
+                heroVideo.play();
+            });
+        }
+
+        // Gestion du popup contact
+        const contactPopupBtn = document.getElementById('contact-popup-btn');
+        const joinPartyBtn = document.getElementById('join-party-btn');
+        const contactPopup = document.getElementById('contact-popup');
+        const closeContactPopup = document.getElementById('close-contact-popup');
+        const contactForm = document.getElementById('contact-form');
+        
+        // Variables pour le popup party
+        const partyPopup = document.getElementById('party-popup');
+        const closePartyPopup = document.getElementById('close-party-popup');
+        const partyForm = document.getElementById('party-form');
+
+        // Gestion du popup contact
+        if (contactPopupBtn && contactPopup) {
+            contactPopupBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Capturer la position du clic
+                const clickY = e.clientY;
+                const scrollY = window.scrollY;
+                const totalY = clickY + scrollY;
+                
+                // Ajuster la position du popup
+                const popupContainer = contactPopup.querySelector('.glassmorphism');
+                if (popupContainer) {
+                    // Calculer la position optimale (centrer verticalement autour du clic)
+                    const popupHeight = 400; // Hauteur approximative du popup
+                    const optimalY = Math.max(50, totalY - popupHeight / 2);
+                    
+                    // Modifier le style du popup pour le positionner
+                    contactPopup.style.alignItems = 'flex-start';
+                    contactPopup.style.paddingTop = optimalY + 'px';
+                }
+                
+                contactPopup.style.display = 'flex';
+                contactPopup.classList.remove('hidden');
+            });
+        }
+
+        // Gestion du bouton "Rejoindre la Party"
+        if (joinPartyBtn && partyPopup) {
+            joinPartyBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Positionner le popup en haut de la page à l'endroit du clic
+                const rect = joinPartyBtn.getBoundingClientRect();
+                partyPopup.style.alignItems = 'flex-start';
+                partyPopup.style.paddingTop = '20px';
+                
+                partyPopup.style.display = 'flex';
+                partyPopup.classList.remove('hidden');
+            });
+        }
+
+        if (closeContactPopup && contactPopup) {
+            closeContactPopup.addEventListener('click', () => {
+                contactPopup.style.display = 'none';
+                contactPopup.classList.add('hidden');
+            });
+        }
+
+        // Gestion de la fermeture du popup party
+        if (closePartyPopup) {
+            closePartyPopup.addEventListener('click', function() {
+                partyPopup.style.display = 'none';
+                partyPopup.classList.add('hidden');
+            });
+        }
+        
+        // Gestion du formulaire party
+        if (partyForm) {
+            partyForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('party-email').value;
+                
+                // Tracking Analytics - Inscription House Party
+                if (typeof gtag !== 'undefined' && window.spotifyAnalyticsEnabled !== false) {
+                    gtag('event', 'form_submit', {
+                        'form_name': 'house_party',
+                        'form_type': 'newsletter',
+                        'user_email': email
+                    });
+                }
+                
+                // Envoi par email
+                const subject = encodeURIComponent('Inscription House Party');
+                const body = encodeURIComponent(`Nouvelle inscription à la House Party:\n\nEmail: ${email}`);
+                window.location.href = `mailto:contact@omonoprestanceholding.com?subject=${subject}&body=${body}`;
+                
+                alert('Merci ! Tu es maintenant inscrit(e) à la House Party ! 🎉');
+                partyPopup.style.display = 'none';
+                partyPopup.classList.add('hidden');
+                partyForm.reset();
+            });
+        }
+        
+        // Gestion du bouton "Voir toute la collection"
+        const collectionBtn = document.getElementById('collection-btn');
+        const creationPopup = document.getElementById('creation-popup');
+        const closeCreationPopup = document.getElementById('close-creation-popup');
+        const closeCreationPopupX = document.getElementById('close-creation-popup-x');
+        
+        if (collectionBtn && creationPopup) {
+            collectionBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                creationPopup.style.display = 'flex';
+                creationPopup.classList.remove('hidden');
+            });
+        }
+        
+        // Gestion du bouton "Collaboration Marque"
+        const collaborationBtn = document.getElementById('collaboration-popup-btn');
+        const collaborationPopup = document.getElementById('collaboration-popup');
+        const closeCollaborationPopup = document.getElementById('close-collaboration-popup');
+        const collaborationForm = document.getElementById('collaboration-form');
+        
+        if (collaborationBtn && collaborationPopup) {
+            collaborationBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Capturer la position du clic
+                const clickY = e.clientY;
+                const scrollY = window.scrollY;
+                const totalY = clickY + scrollY;
+                
+                // Ajuster la position du popup
+                const popupContainer = collaborationPopup.querySelector('.glassmorphism');
+                if (popupContainer) {
+                    // Calculer la position optimale (centrer verticalement autour du clic)
+                    const popupHeight = 500; // Hauteur approximative du popup
+                    const optimalY = Math.max(50, totalY - popupHeight / 2);
+                    
+                    // Modifier le style du popup pour le positionner
+                    collaborationPopup.style.alignItems = 'flex-start';
+                    collaborationPopup.style.paddingTop = optimalY + 'px';
+                }
+                
+                collaborationPopup.style.display = 'flex';
+                collaborationPopup.classList.remove('hidden');
+            });
+        }
+        
+        // Fermeture du popup création
+        if (closeCreationPopup && creationPopup) {
+            closeCreationPopup.addEventListener('click', () => {
+                creationPopup.style.display = 'none';
+                creationPopup.classList.add('hidden');
+            });
+        }
+        
+        if (closeCreationPopupX && creationPopup) {
+            closeCreationPopupX.addEventListener('click', () => {
+                creationPopup.style.display = 'none';
+                creationPopup.classList.add('hidden');
+            });
+        }
+        
+        // Fermeture du popup collaboration
+        if (closeCollaborationPopup && collaborationPopup) {
+            closeCollaborationPopup.addEventListener('click', () => {
+                collaborationPopup.style.display = 'none';
+                collaborationPopup.classList.add('hidden');
+            });
+        }
+        
+        // Gestion du formulaire collaboration
+        if (collaborationForm) {
+            collaborationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const brand = document.getElementById('collaboration-brand').value;
+                const email = document.getElementById('collaboration-email').value;
+                const type = document.getElementById('collaboration-type').value;
+                const message = document.getElementById('collaboration-message').value;
+                
+                // Tracking Analytics - Proposition de collaboration
+                if (typeof gtag !== 'undefined' && window.spotifyAnalyticsEnabled !== false) {
+                    gtag('event', 'form_submit', {
+                        'form_name': 'brand_collaboration',
+                        'form_type': 'business',
+                        'collaboration_type': type,
+                        'user_email': email
+                    });
+                }
+                
+                // Envoi par email
+                const subject = encodeURIComponent('Proposition de Collaboration Marque');
+                const body = encodeURIComponent(`Nouvelle proposition de collaboration:\n\nMarque: ${brand}\nEmail de contact: ${email}\nType de collaboration: ${type}\nMessage: ${message}`);
+                window.location.href = `mailto:contact@omonoprestanceholding.com?subject=${subject}&body=${body}`;
+                
+                alert('Merci pour votre proposition de collaboration ! Nous vous recontacterons bientôt. 🤝');
+                collaborationPopup.style.display = 'none';
+                collaborationPopup.classList.add('hidden');
+                collaborationForm.reset();
+            });
+        }
+
+</script>
+    <script>
+        // Tracking des interactions Spotify
+        document.querySelectorAll('.spotify-widget-card').forEach(widget => {
+            widget.addEventListener('click', function() {
+                const trackName = this.dataset.track;
+                const artistName = this.dataset.artist;
+                const type = this.dataset.type || 'track';
+                
+                // Tracking Analytics - Interaction Spotify
+                if (typeof gtag !== 'undefined' && window.spotifyAnalyticsEnabled !== false) {
+                    gtag('event', 'spotify_interaction', {
+                        'content_type': type,
+                        'track_name': trackName || 'Unknown',
+                        'artist_name': artistName || 'Unknown'
+                    });
+                }
+                
+                // Appel de la fonction Spotify Analytics si disponible
+                if (typeof window.trackSpotifyPlay === 'function') {
+                    window.trackSpotifyPlay(trackName, artistName);
+                }
+            });
+        });
+        
+        // Fermeture des popups avec Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (contactPopup && contactPopup.style.display === 'flex') {
+                    contactPopup.style.display = 'none';
+                    contactPopup.classList.add('hidden');
+                }
+                if (partyPopup && partyPopup.style.display === 'flex') {
+                    partyPopup.style.display = 'none';
+                    partyPopup.classList.add('hidden');
+                }
+                if (creationPopup && creationPopup.style.display === 'flex') {
+                    creationPopup.style.display = 'none';
+                    creationPopup.classList.add('hidden');
+                }
+                if (collaborationPopup && collaborationPopup.style.display === 'flex') {
+                    collaborationPopup.style.display = 'none';
+                    collaborationPopup.classList.add('hidden');
+                }
+            }
+        });
+        
+        // Fermeture des popups en cliquant sur l'overlay
+        if (partyPopup) {
+            partyPopup.addEventListener('click', function(e) {
+                if (e.target === partyPopup) {
+                    partyPopup.style.display = 'none';
+                    partyPopup.classList.add('hidden');
+                }
+            });
+        }
+        
+        if (contactPopup) {
+            contactPopup.addEventListener('click', function(e) {
+                if (e.target === contactPopup) {
+                    contactPopup.style.display = 'none';
+                    contactPopup.classList.add('hidden');
+                }
+            });
+        }
+        
+        if (creationPopup) {
+            creationPopup.addEventListener('click', function(e) {
+                if (e.target === creationPopup) {
+                    creationPopup.style.display = 'none';
+                    creationPopup.classList.add('hidden');
+                }
+            });
+        }
+        
+        if (collaborationPopup) {
+            collaborationPopup.addEventListener('click', function(e) {
+                if (e.target === collaborationPopup) {
+                    collaborationPopup.style.display = 'none';
+                    collaborationPopup.classList.add('hidden');
+                }
+            });
+        }
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('contact-name').value;
+                const email = document.getElementById('contact-email').value;
+                const message = document.getElementById('contact-message').value;
+                
+                // Tracking Analytics - Soumission formulaire contact
+                if (typeof gtag !== 'undefined' && window.spotifyAnalyticsEnabled !== false) {
+                    gtag('event', 'form_submit', {
+                        'form_name': 'contact_booking',
+                        'form_type': 'contact',
+                        'user_email': email
+                    });
+                }
+                
+                // Envoi par email
+                const subject = encodeURIComponent('Demande de Booking/Contact');
+                const body = encodeURIComponent(`Nouvelle demande de booking/contact:\n\nNom: ${name}\nEmail: ${email}\nMessage: ${message}`);
+                window.location.href = `mailto:contact@omonoprestanceholding.com?subject=${subject}&body=${body}`;
+                
+                alert('Merci ! Votre message a été envoyé.');
+                contactPopup.style.display = 'none';
+                contactPopup.classList.add('hidden');
+                contactForm.reset();
+            });
+        }
+        // Tracking des interactions Spotify
+        const spotifyWidgets = document.querySelectorAll('iframe[src*="spotify.com"]');
+        spotifyWidgets.forEach((iframe, index) => {
+            iframe.addEventListener('load', () => {
+                // Tracking du chargement des widgets Spotify
+                if (typeof gtag !== 'undefined' && window.spotifyAnalyticsEnabled !== false) {
+                    const src = iframe.src;
+                    let contentType = 'unknown';
+                    let contentId = '';
+                    
+                    if (src.includes('/artist/')) {
+                        contentType = 'artist';
+                        contentId = src.match(/artist\/([^?]+)/)?.[1] || '';
+                    } else if (src.includes('/track/')) {
+                        contentType = 'track';
+                        contentId = src.match(/track\/([^?]+)/)?.[1] || '';
+                    }
+                    
+                    gtag('event', 'spotify_widget_load', {
+                        'content_type': contentType,
+                        'content_id': contentId,
+                        'widget_position': index + 1
+                    });
+                }
+            });
+        });
+
+        // Tracking des clics sur les boutons principaux
+        const trackButton = (buttonId, eventName, category) => {
+            const button = document.getElementById(buttonId);
+            if (button) {
+                button.addEventListener('click', () => {
+                    if (typeof gtag !== 'undefined' && window.spotifyAnalyticsEnabled !== false) {
+                        gtag('event', 'button_click', {
+                            'button_name': eventName,
+                            'button_category': category
+                        });
+                    }
+                });
+            }
+        };
+
+        // Tracking des boutons principaux
+        trackButton('contact-popup-btn', 'contact_open', 'navigation');
+        trackButton('join-party-btn', 'house_party_open', 'engagement');
+        trackButton('collection-btn', 'collection_open', 'navigation');
+        trackButton('collaboration-btn', 'collaboration_open', 'business');
+    </script>
+    <script src="./auto-popup.js" defer></script>
+    <script src="./animations.js" defer></script>
+    <script src="./optimized-scripts.js" defer></script>
+    <script src="./advanced-performance.js" defer></script>
+    <script src="./cursor-fix-improved.js" defer></script>
+</body>
+</html>

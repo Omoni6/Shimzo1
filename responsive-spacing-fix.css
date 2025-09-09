@@ -1,0 +1,402 @@
+/* =================================================================
+   CORRECTION COMPLÈTE RESPONSIVE ET ESPACEMENTS - SITE SHIMZO
+   Fichier unifié pour résoudre tous les problèmes d'affichage
+   ================================================================= */
+
+/* RESET COMPLET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    width: 100%;
+}
+
+/* CONTENEUR PRINCIPAL RESPONSIVE */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .container {
+        padding: 0 2rem;
+    }
+}
+
+/* HEADER RESPONSIVE */
+header {
+    position: relative !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    width: 100%;
+    z-index: 50;
+}
+
+header nav {
+    background: transparent !important;
+    padding: 0.5rem 1rem !important;
+    width: 100%;
+}
+
+header .flex {
+    background: transparent !important;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+header img {
+    height: 6rem !important;
+    width: auto;
+    opacity: 0.9 !important;
+}
+
+/* Navigation responsive */
+@media (max-width: 768px) {
+    header nav {
+        padding: 0.5rem !important;
+    }
+    
+    header img {
+        height: 4rem !important;
+    }
+    
+    header .hidden.md\:flex {
+        display: none !important;
+    }
+    
+    header .flex.space-x-4 {
+        gap: 0.5rem;
+    }
+    
+    header .flex.space-x-4 a {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header img {
+        height: 3rem !important;
+    }
+    
+    header .flex.space-x-4 a {
+        font-size: 1rem;
+    }
+}
+
+/* SECTIONS - ESPACEMENTS UNIFORMES ET RESPONSIVE */
+section {
+    margin: 0 !important;
+    padding: 4rem 1.5rem !important;
+    display: block;
+    position: relative;
+    width: 100%;
+    min-height: auto;
+}
+
+/* Section Hero - Plein écran */
+#hero-section {
+    min-height: 100vh;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Sections avec espacement standardisé */
+#nouveaute,
+#playlists,
+#tournee,
+#merch,
+#contact {
+    padding: 4rem 1.5rem !important;
+    margin: 0 !important;
+}
+
+/* RESPONSIVE BREAKPOINTS */
+
+/* Tablettes (768px et moins) */
+@media (max-width: 768px) {
+    section {
+        padding: 3rem 1rem !important;
+    }
+    
+    #nouveaute,
+    #playlists,
+    #tournee,
+    #merch,
+    #contact {
+        padding: 3rem 1rem !important;
+    }
+    
+    /* Titres responsive */
+    h1 {
+        font-size: 2.5rem !important;
+        line-height: 1.2;
+    }
+    
+    h2 {
+        font-size: 2rem !important;
+        line-height: 1.3;
+    }
+    
+    h3 {
+        font-size: 1.5rem !important;
+    }
+    
+    /* Grilles responsive */
+    .grid.md\:grid-cols-3 {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+    
+    .grid.md\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+    
+    /* Vidéos responsive */
+    video {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 300px;
+    }
+    
+    /* Cartes responsive */
+    .glassmorphism {
+        padding: 1.5rem !important;
+    }
+}
+
+/* Mobiles (480px et moins) */
+@media (max-width: 480px) {
+    section {
+        padding: 2rem 0.75rem !important;
+    }
+    
+    #nouveaute,
+    #playlists,
+    #tournee,
+    #merch,
+    #contact {
+        padding: 2rem 0.75rem !important;
+    }
+    
+    /* Titres mobiles */
+    h1 {
+        font-size: 2rem !important;
+    }
+    
+    h2 {
+        font-size: 1.75rem !important;
+    }
+    
+    h3 {
+        font-size: 1.25rem !important;
+    }
+    
+    /* Boutons responsive */
+    button,
+    .glassmorphism-dark {
+        padding: 0.75rem 1.5rem !important;
+        font-size: 0.9rem !important;
+    }
+    
+    /* Cartes mobiles */
+    .glassmorphism {
+        padding: 1rem !important;
+        margin-bottom: 1rem;
+    }
+    
+    /* Vidéos mobiles */
+    video {
+        max-height: 200px;
+    }
+    
+    /* iframes Spotify responsive */
+    iframe {
+        height: 200px !important;
+    }
+}
+
+/* CORRECTION DES GRILLES */
+.grid {
+    display: grid;
+    gap: 2rem;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid {
+        gap: 1rem;
+    }
+}
+
+/* OPTIMISATION DES IMAGES RESPONSIVE */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* CORRECTION DU CURSEUR PERSONNALISÉ */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out;
+}
+
+/* Masquer le curseur sur mobile/tactile */
+@media (hover: none) and (pointer: coarse) {
+    .custom-cursor {
+        display: none !important;
+    }
+}
+
+/* FOOTER RESPONSIVE */
+footer {
+    margin: 0 !important;
+    padding: 2rem 1.5rem !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+    footer {
+        padding: 1.5rem 1rem !important;
+    }
+    
+    footer .flex {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+/* POPUPS RESPONSIVE */
+#email-popup .glassmorphism,
+#contact-popup .glassmorphism {
+    max-width: 90vw !important;
+    margin: 1rem;
+}
+
+@media (max-width: 480px) {
+    #email-popup .glassmorphism,
+    #contact-popup .glassmorphism {
+        padding: 1.5rem !important;
+    }
+    
+    #email-popup input,
+    #contact-popup input,
+    #contact-popup textarea {
+        padding: 0.75rem !important;
+        font-size: 1rem !important;
+    }
+}
+
+/* OPTIMISATION DES PERFORMANCES RESPONSIVE */
+@media (max-width: 768px) {
+    .particles-container,
+    .stars-container {
+        display: none !important;
+    }
+    
+    .card-3d {
+        transform: none !important;
+    }
+    
+    .morph-effect {
+        transform: none !important;
+    }
+}
+
+/* CORRECTION DES DÉBORDEMENTS */
+* {
+    max-width: 100%;
+}
+
+body {
+    overflow-x: hidden !important;
+}
+
+/* AMÉLIORATION DE L'ACCESSIBILITÉ */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* CORRECTION DES Z-INDEX */
+.particles-container { z-index: 1; }
+.stars-container { z-index: 1; }
+header { z-index: 50; }
+.custom-cursor { z-index: 9999; }
+#loading-screen { z-index: 10000; }
+
+/* CORRECTION DES TRANSITIONS ENTRE SECTIONS */
+section + section {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* OPTIMISATION DES VIDÉOS RESPONSIVE */
+video {
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* CORRECTION DES FLEX CONTAINERS */
+.flex {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* AMÉLIORATION DES CARTES RESPONSIVE */
+.glassmorphism,
+.glassmorphism-dark {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+    max-width: 100%;
+}
+
+.glassmorphism:hover,
+.glassmorphism-dark:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+    .glassmorphism:hover,
+    .glassmorphism-dark:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,330 @@
+/* Fix pour les blocs de playlist cachés par l'animation */
+#playlists {
+    min-height: 600px !important;
+    padding-top: 8rem !important;
+    padding-bottom: 8rem !important;
+    overflow: visible !important;
+}
+
+#playlists .glassmorphism {
+    transform: none !important;
+    position: relative !important;
+    z-index: 10 !important;
+    margin-bottom: 2rem !important;
+}
+
+/* Désactiver les animations problématiques sur les cartes playlist */
+#playlists .card-3d,
+#playlists .morph-effect {
+    transform: none !important;
+    animation: none !important;
+}
+
+/* Garder seulement l'effet hover simple */
+#playlists .glassmorphism:hover {
+    transform: translateY(-5px) !important;
+    transition: transform 0.3s ease !important;
+}
+
+/* Décaler le logo Shimzo vers la droite et l'agrandir */
+header .flex.items-center img {
+    margin-left: 1rem !important;
+    transform: scale(1.2) !important;
+}
+
+/* Version mobile - décalage vers la gauche et agrandissement */
+@media screen and (max-width: 768px) {
+    header .flex.items-center img {
+        margin-left: -1rem !important;
+        transform: scale(1.1) !important;
+    }
+}
+
+/* Fix pour les pop-ups - apparition face à l'utilisateur avec curseur personnalisé */
+.popup-overlay {
+    animation: popupFadeIn 0.3s ease-out !important;
+}
+
+/* Pop-ups avec animation fadeIn */
+.popup,
+.modal,
+[class*="popup"],
+[class*="modal"] {
+    animation: popupFadeIn 0.4s ease-out !important;
+    transform: scale(1) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+@keyframes popupFadeIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) !important;
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) !important;
+    }
+}
+
+/* Remplacer l'animation slideDown par fadeIn */
+.popup-overlay.show {
+    animation: popupFadeIn 0.3s ease-out !important;
+}
+
+/* Fix curseur personnalisé - forcer la visibilité */
+.custom-cursor {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 32px !important;
+    height: 32px !important;
+    z-index: 99999 !important;
+    pointer-events: none !important;
+    opacity: 0.8 !important;
+    display: block !important;
+    mix-blend-mode: normal !important;
+    transition: transform 0.1s ease !important;
+}
+
+.custom-cursor img {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+}
+
+/* Curseur personnalisé par défaut */
+
+/* Forcer le curseur personnalisé sur mobile */
+@media screen and (max-width: 768px) {
+    body, html, *, a, button, input, select, textarea, [role="button"], .clickable {
+        cursor: url('./logo_omoni_prestance_nobg.png') 16 16, auto !important;
+    }
+    
+    /* Masquer le curseur par défaut sur les éléments tactiles */
+    .custom-cursor {
+        display: none !important;
+    }
+}
+
+/* Améliorer la visibilité des iframes Spotify */
+#playlists iframe {
+    position: relative !important;
+    z-index: 5 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* S'assurer que les conteneurs ne débordent pas */
+#playlists .container {
+    overflow: visible !important;
+}
+
+#playlists .grid {
+    overflow: visible !important;
+    gap: 3rem !important;
+}
+
+/* Curseur personnalisé avec logo Omoni rond - Application globale */
+body, html, * {
+    cursor: url('./logo_omoni_prestance_nobg.png') 16 16, auto !important;
+}
+
+/* Curseur pour les éléments interactifs */
+a, button, input, select, textarea, [role="button"], .clickable,
+a:hover, button:hover, input:hover, select:hover, textarea:hover {
+    cursor: url('./logo_omoni_prestance_nobg.png') 16 16, pointer !important;
+}
+
+/* Corrections pour les iframes Spotify et conteneurs de playlists */
+.playlist-container iframe {
+    cursor: url('./cursor.png'), auto !important;
+}
+
+.playlist-container * {
+    cursor: url('./cursor.png'), auto !important;
+}
+
+/* Styles pour les nouveaux widgets Spotify */
+.spotify-widget-card {
+    background: transparent !important;
+    border-radius: 12px !important;
+    padding: 8px !important;
+    border: none !important;
+    transition: all 0.3s ease !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    cursor: url('./cursor.png'), auto !important;
+}
+
+.spotify-widget-card iframe {
+    border-radius: 12px;
+    max-height: 352px;
+    overflow: hidden;
+}
+
+.spotify-widget-card:hover {
+    transform: translateY(-5px);
+    box-shadow: none;
+}
+
+.spotify-widget-featured {
+    transform: scale(1.05);
+    border: none;
+}
+
+/* Responsive design pour les widgets */
+@media (max-width: 768px) {
+    .spotify-widget-card {
+        margin: 0 auto;
+    }
+}
+
+/* Animation pour les pop-ups */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.animate-slide-down {
+    animation: slideDown 0.3s ease-out;
+}
+
+/* Styles pour la bannière de cookies */
+.cookie-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(15, 15, 35, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+    padding: 20px;
+    z-index: 1000;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease-out;
+}
+
+.cookie-banner.show {
+    transform: translateY(0);
+}
+
+.cookie-banner .cookie-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.cookie-banner .cookie-text {
+    color: white;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.cookie-banner .cookie-buttons {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.cookie-banner .cookie-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: url('./cursor.png'), auto !important;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.cookie-banner .cookie-btn.accept {
+    background: rgba(0, 255, 255, 0.2);
+    color: #00ffff;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.cookie-banner .cookie-btn.accept:hover {
+    background: rgba(0, 255, 255, 0.3);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.cookie-banner .cookie-btn.decline {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ccc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cookie-banner .cookie-btn.decline:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+    .cookie-banner .cookie-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .cookie-banner .cookie-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+}
+    
+    .spotify-widget-card iframe {
+        width: 280px !important;
+        height: 350px !important;
+    }
+
+/* Corrections pour les pop-ups */
+#contact-popup {
+    display: flex !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: rgba(0, 0, 0, 0.85) !important;
+    z-index: 10000 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    backdrop-filter: blur(5px) !important;
+}
+
+#contact-popup.hidden {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+/* Amélioration de l'affichage des pop-ups */
+#email-popup > div, #contact-popup > div {
+    /* background: rgba(15, 15, 35, 0.95) !important;  <-- supprimé pour ne pas écraser l'image de fond */
+    background-color: transparent !important;
+    border: 2px solid #00ffff !important;
+    border-radius: 15px !important;
+    padding: 2rem !important;
+    max-width: 90vw !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.5) !important;
+}
+
+/* Spécifiques par popup: garder un fond opaque pour contact, léger pour email pour voir l'image */
+#email-popup > div {
+    background-color: rgba(15, 15, 35, 0.35) !important;
+}
+
+#contact-popup > div {
+    background-color: rgba(15, 15, 35, 0.95) !important;
+}

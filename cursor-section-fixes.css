@@ -1,0 +1,87 @@
+/* Fix curseur - restaurer la visibilité */
+.custom-cursor {
+    position: fixed !important;
+    z-index: 9999 !important;
+    pointer-events: none !important;
+    width: 32px !important;
+    height: 32px !important;
+    opacity: 1 !important;
+    display: block !important;
+    mix-blend-mode: normal !important;
+    border-radius: 50% !important;
+}
+
+.custom-cursor img {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+}
+
+/* Forcer le curseur personnalisé sur desktop */
+body {
+    cursor: none !important;
+}
+
+/* Standardiser l'espacement entre TOUTES les sections */
+section {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+    margin: 0 !important;
+}
+
+/* Exception pour le hero - pas de padding top */
+#hero-section {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin: 0 !important;
+}
+
+/* Espacement uniforme pour toutes les autres sections */
+#nouveaute,
+#playlists,
+#tournee,
+#merch,
+#contact {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+    margin: 0 !important;
+}
+
+/* Titres des sections - espacement uniforme */
+section h2 {
+    margin-top: 0 !important;
+    margin-bottom: 3rem !important;
+    padding-top: 0 !important;
+}
+
+/* Empêcher les blocs de cacher le curseur */
+.glassmorphism,
+.card-3d,
+section *,
+div * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Mobile - cacher le curseur personnalisé */
+@media screen and (max-width: 768px) {
+    .custom-cursor {
+        display: none !important;
+    }
+    
+    body, * {
+        cursor: auto !important;
+    }
+    
+    /* Réduire l'espacement sur mobile */
+    section {
+        padding-top: 3rem !important;
+        padding-bottom: 3rem !important;
+    }
+    
+    #hero-section {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+}

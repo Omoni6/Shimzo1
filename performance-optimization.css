@@ -1,0 +1,138 @@
+/* Optimisations de performance pour le site Shimzo */
+
+/* Lazy loading pour toutes les images */
+img {
+    loading: lazy;
+    content-visibility: auto;
+    contain-intrinsic-size: 200px;
+}
+
+/* Images critiques (logo, hero) chargées immédiatement */
+img[loading="eager"] {
+    loading: eager;
+}
+
+/* Optimisation des vidéos */
+video {
+    content-visibility: auto;
+    contain-intrinsic-size: 400px 300px;
+}
+
+/* Préchargement des ressources critiques */
+@media (prefers-reduced-motion: no-preference) {
+    * {
+        will-change: auto;
+    }
+}
+
+/* Optimisation des animations */
+.card-3d,
+.morph-effect,
+.pulse-animation {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* Optimisation des transitions */
+.transition-all,
+.transition-colors,
+.transition-transform {
+    transition-duration: 0.2s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Réduction des repaints */
+.glassmorphism,
+.glassmorphism-dark {
+    contain: layout style paint;
+}
+
+/* Optimisation des particules */
+.particles-container {
+    contain: strict;
+    content-visibility: auto;
+}
+
+/* Optimisation des iframes Spotify */
+iframe {
+    loading: lazy;
+    content-visibility: auto;
+    contain-intrinsic-size: 300px 400px;
+}
+
+/* Compression des gradients */
+.gradient-bg {
+    background-attachment: fixed;
+    will-change: transform;
+}
+
+/* Optimisation du curseur personnalisé */
+.custom-cursor {
+    contain: layout;
+    pointer-events: none;
+}
+
+/* Optimisation des sections */
+section {
+    contain: layout style;
+    content-visibility: auto;
+    contain-intrinsic-size: 0 500px;
+}
+
+/* Optimisation des fonts */
+@font-face {
+    font-display: swap;
+}
+
+/* Réduction de la complexité des ombres */
+.neon-glow {
+    filter: drop-shadow(0 0 10px currentColor);
+}
+
+/* Optimisation des transformations 3D */
+.hover\:scale-105:hover {
+    transform: scale3d(1.05, 1.05, 1);
+}
+
+/* Optimisation des z-index */
+.z-50 { z-index: 50; }
+.z-10 { z-index: 10; }
+.z-\[9999\] { z-index: 9999; }
+
+/* Media queries pour les performances */
+@media (max-width: 768px) {
+    .particles-container {
+        display: none;
+    }
+    
+    .card-3d {
+        transform: none;
+    }
+    
+    video {
+        poster: none;
+    }
+}
+
+/* Préchargement des ressources critiques */
+@media (min-width: 1024px) {
+    .hero-video {
+        preload: auto;
+    }
+}
+
+/* Optimisation pour les connexions lentes */
+@media (prefers-reduced-data: reduce) {
+    video {
+        preload: none;
+    }
+    
+    .particles-container {
+        display: none;
+    }
+    
+    .gradient-bg {
+        background-attachment: scroll;
+    }
+}

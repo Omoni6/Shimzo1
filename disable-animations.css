@@ -1,0 +1,95 @@
+/* Désactiver toutes les animations qui font disparaître les sections */
+
+/* Supprimer les animations GSAP et ScrollTrigger */
+* {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Forcer la visibilité de toutes les sections */
+section {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Désactiver les animations de fade, slide, etc. */
+.fade-in,
+.slide-in,
+.animate-fade-in,
+.animate-slide-in,
+.gsap-animation,
+[data-aos],
+[data-scroll] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Désactiver les keyframes problématiques */
+@keyframes fadeIn { 0%, 100% { opacity: 1 !important; } }
+@keyframes slideIn { 0%, 100% { transform: none !important; opacity: 1 !important; } }
+@keyframes fadeOut { 0%, 100% { opacity: 1 !important; } }
+@keyframes slideOut { 0%, 100% { transform: none !important; opacity: 1 !important; } }
+
+/* Forcer la visibilité des conteneurs */
+.container,
+.mx-auto,
+.relative,
+.z-10 {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+/* Désactiver les animations sur les éléments spécifiques */
+#nouveaute,
+#playlists,
+#tournee,
+#merch,
+#contact {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Garder seulement les animations de base (hover, etc.) */
+.glassmorphism:hover {
+    transform: translateY(-2px) !important;
+    transition: transform 0.2s ease !important;
+}
+
+.neon-glow {
+    transition: box-shadow 0.3s ease !important;
+}
+
+/* Désactiver les animations de particules si elles causent des problèmes */
+.particles-container {
+    animation: none !important;
+}
+
+/* Forcer l'affichage des étoiles sans animation excessive */
+.star {
+    animation: twinkle 2s infinite alternate !important;
+}
+
+/* Supprimer les animations de défilement */
+body {
+    scroll-behavior: auto !important;
+}
+
+/* Désactiver les transformations 3D */
+.card-3d {
+    transform: none !important;
+    animation: none !important;
+}
+
+.morph-effect {
+    transform: none !important;
+    animation: none !important;
+}
